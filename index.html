@@ -4,144 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Mickey’s Birthday Bash</title>
+<meta name="color-scheme" content="dark">
+<title>Mickey’s Birthday Night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#e4262c; --yellow:#ffcf1f; --ink:#17120f; --cream:#fff6dc; --card:#fff6dc; --dot:#c81f25; --text:#17120f;
+  --bg:#0c1020; --panel:#151b33; --line:#2a3358; --text:#f3ede4; --muted:#a6adc8;
+  --coral:#ff5a4f; --gold:#f2c36b; --ok:#46d38a;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --red:#e4262c; --yellow:#ffcf1f; --ink:#000; --cream:#fff6dc; --card:#2a2118; --dot:#b81c22; --text:#fff6dc; }
-}
-:root[data-theme="dark"]{ --card:#2a2118; --ink:#000; --dot:#b81c22; --text:#fff6dc; }
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-  margin:0;min-height:100%;font-family:"Fredoka",system-ui,sans-serif;color:var(--text);
-  background-color:var(--red);
-  background-image:radial-gradient(var(--dot) 22%,transparent 24%);
-  background-size:34px 34px;
-  display:flex;justify-content:center;padding:28px 16px 48px;
-}
-.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:22px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.45;padding:36px 20px 64px}
+.wrap{max-width:560px;margin:0 auto}
 
-.hero{text-align:center;position:relative;padding-top:8px}
-.badge{
-  display:inline-block;background:var(--yellow);color:#17120f;border:4px solid var(--ink);
-  border-radius:999px;padding:6px 18px;font-weight:700;font-size:1.05rem;
-  box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);
-}
 h1{
-  font-family:"Bagel Fat One","Fredoka",Impact,sans-serif;font-weight:400;
-  font-size:clamp(3rem,15vw,5.2rem);line-height:.95;margin:16px 0 6px;color:var(--yellow);
-  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
-  text-shadow:5px 6px 0 var(--ink);
-  animation:pop .9s cubic-bezier(.3,1.6,.5,1) both;
+  font-family:"Syne","DM Sans",Impact,sans-serif;font-weight:800;margin:0 0 14px;
+  font-size:clamp(3.4rem,17vw,6.2rem);line-height:.9;letter-spacing:-.03em;
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
 }
-h1 span{display:block;color:#fff6dc}
-@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-.sub{margin:0;color:#fff6dc;font-weight:600;font-size:1.15rem;text-shadow:2px 2px 0 var(--ink)}
+h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px var(--gold)}
+h1 b{color:var(--coral)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.lead{color:var(--muted);margin:0 0 34px;max-width:34ch}
 
-.card{
-  background:var(--card);border:4px solid var(--ink);border-radius:26px;
-  box-shadow:7px 7px 0 var(--ink);padding:20px;
-}
-.details{display:grid;gap:14px}
-.row{display:flex;align-items:center;gap:14px}
-.ico{
-  flex:none;width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);
-  display:grid;place-items:center;font-size:1.5rem;
-}
-.row b{display:block;font-size:1.25rem;line-height:1.15}
-.row small{font-size:1rem;opacity:.75}
-.map{
-  display:inline-block;margin-top:4px;color:var(--text);font-weight:700;
-  border-bottom:3px solid var(--red);text-decoration:none;
-}
+.facts{border-top:1px solid var(--line);margin:0 0 30px}
+.fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact span{color:var(--muted)}
+.fact strong{font-family:"Syne","DM Sans",sans-serif;font-size:1.35rem;text-align:right}
+.fact a{color:var(--gold);font-weight:700;text-decoration:none;display:block;font-size:.95rem;font-family:"DM Sans",sans-serif}
 
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
-.count div{background:var(--ink);color:var(--yellow);border-radius:16px;padding:10px 0}
-.count strong{display:block;font-family:"Bagel Fat One","Fredoka",sans-serif;font-weight:400;font-size:1.9rem;line-height:1}
-.count span{font-size:.85rem;color:#fff6dc}
-.count-title{margin:0 0 10px;font-weight:700;text-align:center}
+.count{display:flex;gap:10px;margin:0 0 40px}
+.count div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center}
+.count strong{display:block;font-family:"Syne","DM Sans",sans-serif;font-size:2rem;line-height:1;color:var(--gold)}
+.count small{color:var(--muted);font-size:.85rem}
+.count-title{margin:0 0 10px;color:var(--muted)}
 
-h2{font-family:"Bagel Fat One","Fredoka",sans-serif;font-weight:400;font-size:1.7rem;margin:0 0 12px}
-label{display:block;font-weight:600;margin:0 0 6px}
+h2{font-family:"Syne","DM Sans",sans-serif;font-size:1.9rem;margin:0 0 6px;letter-spacing:-.01em}
+.sec{margin-bottom:30px}
+.hint{color:var(--muted);margin:0 0 16px}
+label{display:block;font-weight:700;margin:0 0 8px}
 input[type=text]{
-  width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:14px;
-  border:3px solid var(--ink);background:#fff;color:#17120f;
+  width:100%;font:inherit;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);
 }
-.guests{display:flex;gap:8px;margin:14px 0 4px}
-.guests button{
-  flex:1;font:inherit;font-weight:700;font-size:1rem;padding:10px 0;border-radius:14px;
-  border:3px solid var(--ink);background:#fff;color:#17120f;cursor:pointer;
+input::placeholder{color:#7b83a3}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ans{
+  font:inherit;font-weight:700;font-size:1.05rem;padding:16px 10px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--line);background:var(--panel);color:var(--text);
+  transition:transform .12s,background .2s,border-color .2s;
 }
-.guests button[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
-.btns{display:grid;gap:12px;margin-top:16px}
-.btn{
-  font:inherit;font-weight:700;font-size:1.2rem;padding:15px;border-radius:18px;
-  border:4px solid var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink);
-  transition:transform .08s,box-shadow .08s;
+.ans:active{transform:scale(.96)}
+.ans[aria-pressed="true"].yes{background:var(--coral);border-color:var(--coral);color:#fff}
+.ans[aria-pressed="true"].no{background:var(--gold);border-color:var(--gold);color:#241a05}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:700}
+.err{color:var(--coral)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  font:inherit;font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--line);background:var(--panel);color:var(--text);
 }
-.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
-.yes{background:#2fb344;color:#fff}
-.no{background:var(--card);color:var(--text)}
-.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
-.steps{margin-top:14px;padding:14px 16px;border:3px dashed var(--ink);border-radius:16px;background:var(--yellow);color:#17120f}
-.steps[hidden]{display:none}
-.steps ol{margin:6px 0 10px;padding-left:22px}
-.copy{font:inherit;font-weight:600;padding:9px 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:#17120f;cursor:pointer}
-.copied{margin:8px 0 0;font-weight:600;min-height:1.2em}
-.note{margin:12px 0 0;font-size:.95rem;opacity:.75;text-align:center}
-:focus-visible{outline:4px solid #2a6df4;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){h1{animation:none}.btn{transition:none}}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:#2a2540;color:var(--gold)}
+#other{margin-top:14px}
+[hidden]{display:none!important}
+
+.send{
+  width:100%;font:inherit;font-weight:700;font-size:1.15rem;padding:17px;border-radius:999px;cursor:pointer;
+  border:0;background:var(--ok);color:#062313;margin-top:6px;
+}
+.after{margin-top:16px;padding:16px;border:1px dashed var(--gold);border-radius:18px}
+.after ol{margin:6px 0 12px;padding-left:22px}
+.copy{font:inherit;font-weight:700;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.copied{margin:8px 0 0;min-height:1.2em;color:var(--muted)}
+
+#rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.drop{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(35deg)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){h1{animation:none}.ans{transition:none}}
 </style>
 </head>
 <body>
+<div id="rain" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="hero">
-    <span class="badge">You’re invited!</span>
-    <h1>Mickey’s <span>Birthday Bash</span></h1>
-    <p class="sub">Come party with me. Cake, fun and good company.</p>
-  </header>
+  <h1>Mickey’s <em>birthday</em> night<b>.</b></h1>
+  <p class="lead">Good people, good food, good night. You’re invited.</p>
 
-  <section class="card details" aria-label="Party details">
-    <div class="row"><div class="ico" aria-hidden="true">📅</div><div><b>Sunday, 6 December</b><small>Save the date</small></div></div>
-    <div class="row"><div class="ico" aria-hidden="true">⏰</div><div><b>6:00 PM</b><small>Don’t be late, the cake won’t wait</small></div></div>
-    <div class="row"><div class="ico" aria-hidden="true">📍</div><div><b>Uptown Cairo</b>
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Uptown+Cairo" target="_blank" rel="noopener">Open in Maps</a></div></div>
-  </section>
+  <div class="facts">
+    <div class="fact"><span>Date</span><strong>Sunday, 6 December</strong></div>
+    <div class="fact"><span>Time</span><strong>6:00 PM</strong></div>
+    <div class="fact"><span>Place</span><div><strong>Uptown Cairo</strong>
+      <a href="https://www.google.com/maps/search/?api=1&query=Uptown+Cairo" target="_blank" rel="noopener">Open in Maps</a></div></div>
+  </div>
 
-  <section class="card" aria-label="Countdown">
-    <p class="count-title" id="ct">Party starts in</p>
-    <div class="count" id="count">
-      <div><strong id="d">--</strong><span>days</span></div>
-      <div><strong id="h">--</strong><span>hours</span></div>
-      <div><strong id="m">--</strong><span>mins</span></div>
-      <div><strong id="s">--</strong><span>secs</span></div>
-    </div>
-  </section>
+  <p class="count-title" id="ct">Doors open in</p>
+  <div class="count" id="count">
+    <div><strong id="d">--</strong><small>days</small></div>
+    <div><strong id="h">--</strong><small>hours</small></div>
+    <div><strong id="m">--</strong><small>mins</small></div>
+    <div><strong id="s">--</strong><small>secs</small></div>
+  </div>
 
-  <section class="card" aria-label="RSVP">
+  <section class="sec" aria-label="RSVP">
     <h2>Are you in?</h2>
+    <p class="hint">Type your name, then tell me.</p>
     <label for="name">Your name</label>
     <input id="name" type="text" autocomplete="given-name" placeholder="Type your name" maxlength="40">
-    <div class="guests" role="group" aria-label="Number of guests">
-      <button type="button" aria-pressed="true" data-g="0">Just me</button>
-      <button type="button" aria-pressed="false" data-g="1">+1 guest</button>
+    <div class="answers">
+      <button class="ans yes" id="yes" type="button" aria-pressed="false">I’m coming 🎉</button>
+      <button class="ans no" id="no" type="button" aria-pressed="false">Can’t make it 😢</button>
     </div>
-    <div class="btns">
-      <button class="btn yes" id="yes" type="button">I’m coming! 🎉</button>
-      <button class="btn no" id="no" type="button">Can’t make it 😢</button>
+    <p class="msg err" id="err" role="alert"></p>
+    <p class="msg" id="status" role="status"></p>
+  </section>
+
+  <section class="sec" id="food" hidden aria-label="Food">
+    <h2>What should we eat?</h2>
+    <p class="hint">Pick what you’re craving, or suggest your own.</p>
+    <div class="chips">
+      <button class="chip" type="button" aria-pressed="false" data-food="Pizza">🍕 Pizza</button>
+      <button class="chip" type="button" aria-pressed="false" data-food="Burger">🍔 Burger</button>
+      <button class="chip" type="button" aria-pressed="false" id="otherBtn">✍️ Something else</button>
     </div>
-    <p class="err" id="err" role="alert"></p>
-    <div class="steps" id="steps" hidden>
-      <b>Almost done!</b>
+    <div id="other" hidden>
+      <label for="otherText">Your suggestion</label>
+      <input id="otherText" type="text" placeholder="Shawarma, sushi, koshary…" maxlength="60">
+    </div>
+  </section>
+
+  <section class="sec" id="sendBox" hidden>
+    <button class="send" id="send" type="button">Send my reply on WhatsApp</button>
+    <div class="after" id="after" hidden>
+      <b>Almost done</b>
       <ol>
         <li>WhatsApp opens with your reply ready.</li>
         <li>Choose <b>Mickey</b> from your contacts.</li>
@@ -150,20 +150,17 @@ input[type=text]{
       <button class="copy" id="copy" type="button">WhatsApp didn’t open? Copy my reply</button>
       <p class="copied" id="copied" role="status"></p>
     </div>
-    <p class="note">Tapping a button opens WhatsApp with your reply ready. You just pick Mickey and send.</p>
   </section>
 </main>
 
 <script>
 (function(){
-  var lastMsg="";
-  // 6 December 2026, 6:00 PM Cairo time (UTC+2)
   var target=new Date("2026-12-06T18:00:00+02:00").getTime();
   var ids={d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")};
   function pad(n){return String(n).padStart(2,"0");}
   function tick(){
     var diff=target-Date.now();
-    if(diff<=0){document.getElementById("count").style.display="none";document.getElementById("ct").textContent="The party is on! 🎈";return false;}
+    if(diff<=0){document.getElementById("count").style.display="none";document.getElementById("ct").textContent="The night is on 🎈";return false;}
     var s=Math.floor(diff/1000);
     ids.d.textContent=Math.floor(s/86400);
     ids.h.textContent=pad(Math.floor(s%86400/3600));
@@ -173,38 +170,84 @@ input[type=text]{
   }
   if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t);},1000);}
 
-  var guests=0;
-  document.querySelectorAll(".guests button").forEach(function(b){
-    b.addEventListener("click",function(){
-      guests=Number(b.dataset.g);
-      document.querySelectorAll(".guests button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rainBox=document.getElementById("rain");
+  function rain(emoji){
+    if(reduce)return;
+    rainBox.innerHTML="";
+    for(var i=0;i<34;i++){
+      var e=document.createElement("span");
+      e.className="drop";e.textContent=emoji;
+      e.style.left=(Math.random()*96)+"vw";
+      e.style.fontSize=(22+Math.random()*28)+"px";
+      e.style.animationDuration=(2.6+Math.random()*2.2)+"s";
+      e.style.animationDelay=(Math.random()*1.3)+"s";
+      rainBox.appendChild(e);
+    }
+    setTimeout(function(){rainBox.innerHTML="";},6000);
+  }
+
+  var answer=null, foods=[], lastMsg="";
+  var nameEl=document.getElementById("name"), err=document.getElementById("err"), status=document.getElementById("status");
+  var yes=document.getElementById("yes"), no=document.getElementById("no");
+  var food=document.getElementById("food"), sendBox=document.getElementById("sendBox"), after=document.getElementById("after");
+
+  function choose(a){
+    if(!nameEl.value.trim()){err.textContent="Please type your name first so Mickey knows who replied.";nameEl.focus();return;}
+    err.textContent="";
+    answer=a;
+    yes.setAttribute("aria-pressed",a==="yes");
+    no.setAttribute("aria-pressed",a==="no");
+    rain(a==="yes"?"❤️":"😭");
+    status.textContent=a==="yes"?"Yes! See you there ❤️":"We’ll miss you 😭";
+    food.hidden=(a!=="yes");
+    sendBox.hidden=false;
+    after.hidden=true;
+  }
+  yes.addEventListener("click",function(){choose("yes");});
+  no.addEventListener("click",function(){choose("no");});
+
+  var otherBtn=document.getElementById("otherBtn"), otherWrap=document.getElementById("other"), otherText=document.getElementById("otherText");
+  document.querySelectorAll(".chip[data-food]").forEach(function(c){
+    c.addEventListener("click",function(){
+      var on=c.getAttribute("aria-pressed")!=="true";
+      c.setAttribute("aria-pressed",on);
     });
   });
+  otherBtn.addEventListener("click",function(){
+    var on=otherBtn.getAttribute("aria-pressed")!=="true";
+    otherBtn.setAttribute("aria-pressed",on);
+    otherWrap.hidden=!on;
+    if(on)otherText.focus();
+  });
 
-  function send(coming){
-    var name=document.getElementById("name").value.trim();
-    var err=document.getElementById("err");
-    if(!name){err.textContent="Please type your name first so Mickey knows who replied.";document.getElementById("name").focus();return;}
-    err.textContent="";
-    var msg=coming
-      ? "Hi Mickey! It’s "+name+". I’m coming to your birthday on Sunday 6 December at 6 PM! 🎉"+(guests?" I’m bringing +1 guest.":"")
-      : "Hi Mickey! It’s "+name+". Sorry, I can’t make it to your birthday this time. Have a great one! 🎂";
-    lastMsg=msg;
-    document.getElementById("steps").hidden=false;
-    document.getElementById("copied").textContent="";
-    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+  function buildMsg(){
+    var name=nameEl.value.trim();
+    if(answer==="no")return "Hi Mickey! It’s "+name+". Sorry, I can’t make it to your birthday this time. Have a great one! 🎂";
+    var list=[];
+    document.querySelectorAll(".chip[data-food][aria-pressed='true']").forEach(function(c){list.push(c.dataset.food);});
+    var extra=otherText.value.trim();
+    if(otherBtn.getAttribute("aria-pressed")==="true"&&extra)list.push(extra);
+    return "Hi Mickey! It’s "+name+". I’m coming to your birthday on Sunday 6 December at 6 PM! 🎉"+(list.length?" Food idea: "+list.join(", ")+".":"");
   }
+
+  document.getElementById("send").addEventListener("click",function(){
+    if(!answer||!nameEl.value.trim()){err.textContent="Please type your name and pick an answer first.";return;}
+    lastMsg=buildMsg();
+    after.hidden=false;
+    document.getElementById("copied").textContent="";
+    window.open("https://wa.me/?text="+encodeURIComponent(lastMsg),"_blank");
+  });
   document.getElementById("copy").addEventListener("click",function(){
     var out=document.getElementById("copied");
+    var fail="Couldn’t copy. Please type your reply to Mickey on WhatsApp.";
     try{
       navigator.clipboard.writeText(lastMsg).then(
         function(){out.textContent="Copied! Paste it in a WhatsApp chat with Mickey.";},
-        function(){out.textContent="Couldn’t copy. Please type your reply to Mickey on WhatsApp.";}
+        function(){out.textContent=fail;}
       );
-    }catch(e){out.textContent="Couldn’t copy. Please type your reply to Mickey on WhatsApp.";}
+    }catch(e){out.textContent=fail;}
   });
-  document.getElementById("yes").addEventListener("click",function(){send(true);});
-  document.getElementById("no").addEventListener("click",function(){send(false);});
 })();
 </script>
 </body>
