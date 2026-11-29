@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mickey’s Birthday Bash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e4262c; --yellow:#ffcf1f; --ink:#17120f; --cream:#fff6dc; --card:#fff6dc; --dot:#c81f25; --text:#17120f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --red:#e4262c; --yellow:#ffcf1f; --ink:#000; --cream:#fff6dc; --card:#2a2118; --dot:#b81c22; --text:#fff6dc; }
+}
+:root[data-theme="dark"]{ --card:#2a2118; --ink:#000; --dot:#b81c22; --text:#fff6dc; }
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;font-family:"Fredoka",system-ui,sans-serif;color:var(--text);
+  background-color:var(--red);
+  background-image:radial-gradient(var(--dot) 22%,transparent 24%);
+  background-size:34px 34px;
+  display:flex;justify-content:center;padding:28px 16px 48px;
+}
+.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:22px}
+
+.hero{text-align:center;position:relative;padding-top:8px}
+.badge{
+  display:inline-block;background:var(--yellow);color:#17120f;border:4px solid var(--ink);
+  border-radius:999px;padding:6px 18px;font-weight:700;font-size:1.05rem;
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);
+}
+h1{
+  font-family:"Bagel Fat One","Fredoka",Impact,sans-serif;font-weight:400;
+  font-size:clamp(3rem,15vw,5.2rem);line-height:.95;margin:16px 0 6px;color:var(--yellow);
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  text-shadow:5px 6px 0 var(--ink);
+  animation:pop .9s cubic-bezier(.3,1.6,.5,1) both;
+}
+h1 span{display:block;color:#fff6dc}
+@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.sub{margin:0;color:#fff6dc;font-weight:600;font-size:1.15rem;text-shadow:2px 2px 0 var(--ink)}
+
+.card{
+  background:var(--card);border:4px solid var(--ink);border-radius:26px;
+  box-shadow:7px 7px 0 var(--ink);padding:20px;
+}
+.details{display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:14px}
+.ico{
+  flex:none;width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);
+  display:grid;place-items:center;font-size:1.5rem;
+}
+.row b{display:block;font-size:1.25rem;line-height:1.15}
+.row small{font-size:1rem;opacity:.75}
+.map{
+  display:inline-block;margin-top:4px;color:var(--text);font-weight:700;
+  border-bottom:3px solid var(--red);text-decoration:none;
+}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.count div{background:var(--ink);color:var(--yellow);border-radius:16px;padding:10px 0}
+.count strong{display:block;font-family:"Bagel Fat One","Fredoka",sans-serif;font-weight:400;font-size:1.9rem;line-height:1}
+.count span{font-size:.85rem;color:#fff6dc}
+.count-title{margin:0 0 10px;font-weight:700;text-align:center}
+
+h2{font-family:"Bagel Fat One","Fredoka",sans-serif;font-weight:400;font-size:1.7rem;margin:0 0 12px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text]{
+  width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:14px;
+  border:3px solid var(--ink);background:#fff;color:#17120f;
+}
+.guests{display:flex;gap:8px;margin:14px 0 4px}
+.guests button{
+  flex:1;font:inherit;font-weight:700;font-size:1rem;padding:10px 0;border-radius:14px;
+  border:3px solid var(--ink);background:#fff;color:#17120f;cursor:pointer;
+}
+.guests button[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.btns{display:grid;gap:12px;margin-top:16px}
+.btn{
+  font:inherit;font-weight:700;font-size:1.2rem;padding:15px;border-radius:18px;
+  border:4px solid var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s;
+}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.yes{background:#2fb344;color:#fff}
+.no{background:var(--card);color:var(--text)}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.steps{margin-top:14px;padding:14px 16px;border:3px dashed var(--ink);border-radius:16px;background:var(--yellow);color:#17120f}
+.steps[hidden]{display:none}
+.steps ol{margin:6px 0 10px;padding-left:22px}
+.copy{font:inherit;font-weight:600;padding:9px 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:#17120f;cursor:pointer}
+.copied{margin:8px 0 0;font-weight:600;min-height:1.2em}
+.note{margin:12px 0 0;font-size:.95rem;opacity:.75;text-align:center}
+:focus-visible{outline:4px solid #2a6df4;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){h1{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="badge">You’re invited!</span>
+    <h1>Mickey’s <span>Birthday Bash</span></h1>
+    <p class="sub">Come party with me. Cake, fun and good company.</p>
+  </header>
+
+  <section class="card details" aria-label="Party details">
+    <div class="row"><div class="ico" aria-hidden="true">📅</div><div><b>Sunday, 6 December</b><small>Save the date</small></div></div>
+    <div class="row"><div class="ico" aria-hidden="true">⏰</div><div><b>6:00 PM</b><small>Don’t be late, the cake won’t wait</small></div></div>
+    <div class="row"><div class="ico" aria-hidden="true">📍</div><div><b>Uptown Cairo</b>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Uptown+Cairo" target="_blank" rel="noopener">Open in Maps</a></div></div>
+  </section>
+
+  <section class="card" aria-label="Countdown">
+    <p class="count-title" id="ct">Party starts in</p>
+    <div class="count" id="count">
+      <div><strong id="d">--</strong><span>days</span></div>
+      <div><strong id="h">--</strong><span>hours</span></div>
+      <div><strong id="m">--</strong><span>mins</span></div>
+      <div><strong id="s">--</strong><span>secs</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="RSVP">
+    <h2>Are you in?</h2>
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="given-name" placeholder="Type your name" maxlength="40">
+    <div class="guests" role="group" aria-label="Number of guests">
+      <button type="button" aria-pressed="true" data-g="0">Just me</button>
+      <button type="button" aria-pressed="false" data-g="1">+1 guest</button>
+    </div>
+    <div class="btns">
+      <button class="btn yes" id="yes" type="button">I’m coming! 🎉</button>
+      <button class="btn no" id="no" type="button">Can’t make it 😢</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="steps" id="steps" hidden>
+      <b>Almost done!</b>
+      <ol>
+        <li>WhatsApp opens with your reply ready.</li>
+        <li>Choose <b>Mickey</b> from your contacts.</li>
+        <li>Tap send.</li>
+      </ol>
+      <button class="copy" id="copy" type="button">WhatsApp didn’t open? Copy my reply</button>
+      <p class="copied" id="copied" role="status"></p>
+    </div>
+    <p class="note">Tapping a button opens WhatsApp with your reply ready. You just pick Mickey and send.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var lastMsg="";
+  // 6 December 2026, 6:00 PM Cairo time (UTC+2)
+  var target=new Date("2026-12-06T18:00:00+02:00").getTime();
+  var ids={d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")};
+  function pad(n){return String(n).padStart(2,"0");}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){document.getElementById("count").style.display="none";document.getElementById("ct").textContent="The party is on! 🎈";return false;}
+    var s=Math.floor(diff/1000);
+    ids.d.textContent=Math.floor(s/86400);
+    ids.h.textContent=pad(Math.floor(s%86400/3600));
+    ids.m.textContent=pad(Math.floor(s%3600/60));
+    ids.s.textContent=pad(s%60);
+    return true;
+  }
+  if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t);},1000);}
+
+  var guests=0;
+  document.querySelectorAll(".guests button").forEach(function(b){
+    b.addEventListener("click",function(){
+      guests=Number(b.dataset.g);
+      document.querySelectorAll(".guests button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    });
+  });
+
+  function send(coming){
+    var name=document.getElementById("name").value.trim();
+    var err=document.getElementById("err");
+    if(!name){err.textContent="Please type your name first so Mickey knows who replied.";document.getElementById("name").focus();return;}
+    err.textContent="";
+    var msg=coming
+      ? "Hi Mickey! It’s "+name+". I’m coming to your birthday on Sunday 6 December at 6 PM! 🎉"+(guests?" I’m bringing +1 guest.":"")
+      : "Hi Mickey! It’s "+name+". Sorry, I can’t make it to your birthday this time. Have a great one! 🎂";
+    lastMsg=msg;
+    document.getElementById("steps").hidden=false;
+    document.getElementById("copied").textContent="";
+    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+  }
+  document.getElementById("copy").addEventListener("click",function(){
+    var out=document.getElementById("copied");
+    try{
+      navigator.clipboard.writeText(lastMsg).then(
+        function(){out.textContent="Copied! Paste it in a WhatsApp chat with Mickey.";},
+        function(){out.textContent="Couldn’t copy. Please type your reply to Mickey on WhatsApp.";}
+      );
+    }catch(e){out.textContent="Couldn’t copy. Please type your reply to Mickey on WhatsApp.";}
+  });
+  document.getElementById("yes").addEventListener("click",function(){send(true);});
+  document.getElementById("no").addEventListener("click",function(){send(false);});
+})();
+</script>
+</body>
+</html>
