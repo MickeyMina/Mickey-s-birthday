@@ -55,7 +55,7 @@ h2{font-family:"Syne","DM Sans",sans-serif;font-size:1.9rem;margin:0 0 6px;lette
 .sec{margin-bottom:30px}
 .hint{color:var(--muted);margin:0 0 16px}
 label{display:block;font-weight:700;margin:0 0 8px}
-input[type=text]{
+input[type=text],input[type=password]{
   width:100%;font:inherit;padding:14px 16px;border-radius:16px;border:3px solid var(--line);
   background:#fff;color:#1a1050;
 }
@@ -107,6 +107,23 @@ input::placeholder{color:#7a72a8}
 .balloon i::before{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--c);border-top:0;border-width:0 6px 9px}
 .balloon i::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:48px;background:rgba(255,255,255,.55);margin-left:-1px;margin-top:2px}
 @keyframes sway{from{transform:translateX(-14px) rotate(-6deg)}to{transform:translateX(14px) rotate(6deg)}}
+.menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:60;width:46px;height:46px;border-radius:14px;border:2px solid var(--violet);background:var(--panel);cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:22px;height:3px;border-radius:2px;background:var(--text)}
+.scrim{position:fixed;inset:0;background:rgba(10,5,40,.65);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,390px);z-index:80;background:var(--panel);border-left:4px solid var(--pink);transform:translateX(100%);visibility:hidden;transition:transform .28s,visibility .28s;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dhead h3{font-family:"Syne","DM Sans",sans-serif;font-size:1.6rem;margin:0;color:var(--yellow)}
+.x{width:42px;height:42px;border-radius:50%;border:2px solid var(--violet);background:transparent;color:var(--text);font-size:1.1rem;cursor:pointer}
+.gsum{margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--bg);font-weight:700}
+.gsum small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.glist li{padding:12px 14px;border-radius:16px;background:var(--bg);border-left:6px solid var(--c)}
+.glist li.y{--c:var(--lime)} .glist li.n{--c:var(--orange)}
+.glist b{display:block;font-size:1.1rem}
+.glist span{display:block;color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){h1{animation:none}.ans{transition:none}}
 </style>
@@ -114,6 +131,17 @@ input::placeholder{color:#7a72a8}
 <body>
 <div id="balloons" aria-hidden="true"></div>
 <div id="rain" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open guest list" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Guest list">
+  <div class="dhead"><h3>Guest list</h3><button class="x" id="closeBtn" type="button" aria-label="Close">✕</button></div>
+  <label for="pass">Passcode</label>
+  <input id="pass" type="password" autocomplete="off" placeholder="Enter passcode">
+  <button class="send" id="unlock" type="button">Show replies</button>
+  <p class="msg" id="gmsg" role="status"></p>
+  <div class="gsum" id="gsum" hidden></div>
+  <ul class="glist" id="glist"></ul>
+</aside>
 <main class="wrap">
   <h1>Mickey’s <em>birthday</em><b>.</b></h1>
   <p class="lead">Katakitoooo</p>
@@ -177,6 +205,8 @@ input::placeholder{color:#7a72a8}
 
 <script>
 (function(){
+  // Paste your Google Apps Script web app URL between the quotes (ends with /exec)
+  var SHEET_URL="https://script.google.com/macros/s/AKfycbyWkjbQEEdIVP76V7gReOaRjukLumtr7PYegnluzTFq35xqgrjxaEz6g9ULGkBgsVvI/exec";
   var target=new Date("2026-12-06T18:00:00+02:00").getTime();
   var ids={d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")};
   function pad(n){return String(n).padStart(2,"0");}
@@ -264,19 +294,31 @@ input::placeholder{color:#7a72a8}
     if(on)otherText.focus();
   });
 
-  function buildMsg(){
-    var name=nameEl.value.trim();
-    if(answer==="no")return "Hi Mickey! It’s "+name+". Sorry, I can’t make it to your birthday this time. Have a great one! 🎂";
+  function getFoods(){
     var list=[];
     document.querySelectorAll(".chip[data-food][aria-pressed='true']").forEach(function(c){list.push(c.dataset.food);});
     var extra=otherText.value.trim();
     if(otherBtn.getAttribute("aria-pressed")==="true"&&extra)list.push(extra);
+    return list;
+  }
+  function buildMsg(){
+    var name=nameEl.value.trim();
+    if(answer==="no")return "Hi Mickey! It’s "+name+". Sorry, I can’t make it to your birthday this time. Have a great one! 🎂";
+    var list=getFoods();
     return "Hi Mickey! It’s "+name+". I’m coming to your birthday on Sunday 6 December at 6 PM! 🎉"+(list.length?" Food idea: "+list.join(", ")+".":"");
+  }
+  function saveReply(name,ans,foodStr){
+    if(!SHEET_URL)return;
+    try{
+      fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:name,answer:ans,food:foodStr})}).catch(function(){});
+    }catch(e){}
   }
 
   document.getElementById("send").addEventListener("click",function(){
     if(!answer||!nameEl.value.trim()){err.textContent="Please type your name and pick an answer first.";return;}
     lastMsg=buildMsg();
+    saveReply(nameEl.value.trim(),answer,answer==="yes"?getFoods().join(", "):"");
     after.hidden=false;
     document.getElementById("copied").textContent="";
     window.open("https://wa.me/?text="+encodeURIComponent(lastMsg),"_blank");
@@ -290,6 +332,58 @@ input::placeholder{color:#7a72a8}
         function(){out.textContent=fail;}
       );
     }catch(e){out.textContent=fail;}
+  });
+
+  // Guest list menu
+  var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim"), menuBtn=document.getElementById("menuBtn");
+  var passEl=document.getElementById("pass"), gmsg=document.getElementById("gmsg"), gsum=document.getElementById("gsum"), glist=document.getElementById("glist");
+  function openMenu(){
+    drawer.classList.add("open");scrim.classList.add("open");menuBtn.setAttribute("aria-expanded","true");
+    setTimeout(function(){passEl.focus();},300);
+  }
+  function closeMenu(){
+    drawer.classList.remove("open");scrim.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
+    passEl.value="";gmsg.textContent="";gsum.hidden=true;glist.innerHTML="";
+    document.getElementById("unlock").textContent="Show replies";
+  }
+  menuBtn.addEventListener("click",openMenu);
+  scrim.addEventListener("click",closeMenu);
+  document.getElementById("closeBtn").addEventListener("click",closeMenu);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  function render(rows){
+    var latest={};
+    rows.forEach(function(r){var k=String(r.name).trim().toLowerCase();if(k)latest[k]=r;});
+    var guests=Object.keys(latest).map(function(k){return latest[k];});
+    var yesN=0,noN=0,tally={};
+    glist.innerHTML="";
+    guests.forEach(function(g){
+      var coming=g.answer==="Coming";
+      if(coming){yesN++;String(g.food||"").split(",").forEach(function(f){f=f.trim();if(f)tally[f]=(tally[f]||0)+1;});}else noN++;
+      var li=document.createElement("li");li.className=coming?"y":"n";
+      var b=document.createElement("b");b.textContent=g.name;li.appendChild(b);
+      var st=document.createElement("span");st.textContent=coming?"✅ Coming":"❌ Can’t make it";li.appendChild(st);
+      if(coming&&g.food){var fd=document.createElement("span");fd.textContent="🍽️ "+g.food;li.appendChild(fd);}
+      glist.appendChild(li);
+    });
+    var food=Object.keys(tally).map(function(k){return k+" "+tally[k];}).join(", ");
+    gsum.textContent=yesN+" coming, "+noN+" can’t make it";
+    if(food){var sm=document.createElement("small");sm.textContent="Food ideas: "+food;gsum.appendChild(sm);}
+    gsum.hidden=false;
+    gmsg.textContent=guests.length?"":"No replies yet.";
+  }
+  document.getElementById("unlock").addEventListener("click",function(){
+    if(!SHEET_URL){gmsg.textContent="The guest list isn’t connected yet.";return;}
+    if(!passEl.value){gmsg.textContent="Enter the passcode.";return;}
+    gmsg.textContent="Loading…";
+    fetch(SHEET_URL+"?pass="+encodeURIComponent(passEl.value))
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(!d.ok){gmsg.textContent="Wrong passcode.";gsum.hidden=true;glist.innerHTML="";return;}
+        document.getElementById("unlock").textContent="Refresh list";
+        render(d.rows||[]);
+      })
+      .catch(function(){gmsg.textContent="Couldn’t load the list. Check your connection.";});
   });
 })();
 </script>
